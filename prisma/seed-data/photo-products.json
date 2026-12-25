@@ -1,0 +1,123 @@
+[
+ {
+  "code": "Ar00001",
+  "nameAr": "جكس عادي عبار",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00002",
+  "nameAr": "مسحوق ويبب °360",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00003",
+  "nameAr": "جافيل كلاس 5 لـتر",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00004",
+  "nameAr": "المنيوم مناجر",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00005",
+  "nameAr": "كيس الصابون",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00006",
+  "nameAr": "فوطة باكية 5حبة",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00007",
+  "nameAr": "مقص الاظافر كيندى",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00008",
+  "nameAr": "جكس 1قطعة",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00009",
+  "nameAr": "منظف الزجاج فيتاش 1+1",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00015",
+  "nameAr": "مسك 6مل",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ },
+ {
+  "code": "Ar00018",
+  "nameAr": "صابون سائل للزرابي 5 لتر",
+  "family": "PRODUITS BEAUTE",
+  "subFamily": "Propreté",
+  "unit": null,
+  "tvaRate": 20,
+  "priceHt": 0,
+  "priceTtc": null,
+  "hasPhoto": true
+ }
+]
