@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Catalog
+// ---------------------------------------------------------------------------
+
+model Category {
+  id        String    @id @default(cuid())
+  code      String    @unique // business family code (e.g. "PRODUITS Nettoyage")
+  nameAr    String
+  nameFr    String
+  slug      String    @unique
+  image     String?
+  order     Int       @default(0)
+  products  Product[]
+  promotions Promotion[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id           String     @id @default(cuid())
+  code         String     @unique // e.g. Ar00254
+  nameAr       String // canonical (source data is Arabic)
+  nameFr       String? // optional French translation (fallback = nameAr)
+  description  String?    @db.Text
+  subFamily    String?
+  unit         String? // Kg / Litre / Unité ...
+  tvaRate      Decimal    @default(20.00) @db.Decimal(5, 2)
+  priceHt      Decimal?   @db.Decimal(10, 2)
+  priceTtc     Decimal?   @db.Decimal(10, 2)
+  minPriceHt   Decimal?   @db.Decimal(10, 2) // wholesale minimum
+  minPriceTtc  Decimal?   @db.Decimal(10, 2)
+  image        String?
+  isFeatured   Boolean    @default(false)
+  stockStatus  String     @default("IN_STOCK") // IN_STOCK | OUT_OF_STOCK | ON_REQUEST
+
+  category     Category   @relation(fields: [categoryId], references: [id])
+  categoryId   String
+
+  promotions   Promotion[]
+  orderItems   OrderItem[]
+
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Promotion {
+  id          String     @id @default(cuid())
+  titleAr     String
+  titleFr     String
+  description String?    @db.Text
+  discountPct Decimal?   @db.Decimal(5, 2)
+  promoPrice  Decimal?   @db.Decimal(10, 2) // absolute promo price TTC
+  startDate   DateTime
+  endDate     DateTime
+  isActive    Boolean    @default(true)
+
+  products     Product[]
+  orderItems   OrderItem[]
+  category     Category?  @relation(fields: [categoryId], references: [id])
+  categoryId   String?
+
+  image       String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Commerce
+// ---------------------------------------------------------------------------
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String   @unique
+  password  String? // scrypt hash (light account)
+  address   String?  @db.Text
+  city      String?
+  orders    Order[]
+  sessions  Session[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String   @db.Text
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  customerId String
+  customer  Customer @relation(fields: [customerId], references: [id])
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id               String      @id @default(cuid())
+  orderNumber      String      @unique // CMD-2026-0001
+  status           String      @default("PENDING") // PENDING | PREPARING | SHIPPED | DELIVERED | CANCELLED
+  paymentMethod    String      @default("COD") // open for future online payment providers
+  totalTtc         Decimal     @db.Decimal(10, 2)
+
+  customer         Customer    @relation(fields: [customerId], references: [id])
+  customerId       String
+
+  items            OrderItem[]
+
+  rating           Int? // 1-5 (customer proof)
+  comment          String?   @db.Text
+  notificationSent Boolean   @default(false)
+  exportedAt       DateTime?
+
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  quantity  Int
+  priceUnit Decimal @db.Decimal(10, 2) // promo price applied at order time
+  totalLine Decimal @db.Decimal(10, 2)
+
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String
+
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+
+  promotion Promotion? @relation(fields: [promotionId], references: [id])
+  promotionId String?
+}
