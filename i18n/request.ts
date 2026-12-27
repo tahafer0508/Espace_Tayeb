@@ -1,8 +1,9 @@
 
 import { getRequestConfig } from "next-intl/server";
 import { routing } from "./config";
-import path from "node:path";
-import fs from "node:fs";
+
+import fr from "../messages/fr.json";
+import ar from "../messages/ar.json";
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requestedLocale = await requestLocale;
@@ -10,22 +11,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const locale = routing.locales.includes(
     requestedLocale as (typeof routing.locales)[number]
   )
-    ? requestedLocale!
+    ? (requestedLocale as (typeof routing.locales)[number])
     : routing.defaultLocale;
 
-  const messagesPath = path.resolve(
-    process.cwd(),
-    "messages",
-    `${locale}.json`
-  );
-
-  if (!fs.existsSync(messagesPath)) {
-    throw new Error(`Translation file not found: ${messagesPath}`);
-  }
-
-  const messages = JSON.parse(
-    fs.readFileSync(messagesPath, "utf-8")
-  );
+  const messages = locale === "fr" ? fr : ar;
 
   return {
     locale,
